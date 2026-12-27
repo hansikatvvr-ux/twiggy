@@ -1,0 +1,35 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "description": "Twiggy Commerce API, Remote Streamable HTTP MCP Server, and Genie AI Ordering Agent",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "npm --prefix web run build",
+    "build": "npm run build:server && npm run build:web",
+    "start": "node --no-warnings dist/server/index.js",
+    "dev": "node --no-warnings --import tsx server/src/index.ts",
+    "dev:web": "npm --prefix web run dev",
+    "seed": "node --no-warnings --import tsx server/src/seed.ts",
+    "test": "node --no-warnings --import tsx --test tests/api_mcp_guardrails.test.ts",
+    "eval": "node --no-warnings --import tsx evals/run_evals.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

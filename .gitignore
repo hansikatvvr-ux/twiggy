@@ -1,0 +1,15 @@
+node_modules/
+web/node_modules/
+dist/
+web/dist/
+data/twiggy.sqlite*
+.env
+.env.*
+!.env.example
+web/tsconfig.tsbuildinfo
+*.pem
+*.key
+*.p12
+secrets.*
+*.log
+evals/results.json
